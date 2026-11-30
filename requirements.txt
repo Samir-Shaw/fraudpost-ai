@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+nltk
+xgboost
+catboost
+matplotlib
+seaborn
+flask
+dill
+ipykernel
