@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudPost AI — Job Scam Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="badge">NLP + ML Powered</div>
+            <h1>FraudPost <span>AI</span></h1>
+            <p class="subtitle">Paste any job posting below to detect potential recruitment scams with probability scoring.</p>
+        </header>
+
+        <main class="card">
+            {% if prediction %}
+            <section class="result-card {{ 'fake' if prediction == 'FAKE JOB' else 'real' }}">
+                <div class="result-top">
+                    <div>
+                        <span class="result-label">Analysis Result</span>
+                        <h2>{{ prediction }}</h2>
+                    </div>
+                    <div class="score-pill">
+                        <span>Scam Risk</span>
+                        <strong>{{ probability }}%</strong>
+                    </div>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill" style="width: {{ probability }}%;"></div>
+                </div>
+            </section>
+            {% endif %}
+
+            <div class="quick-actions">
+                <span class="qa-label">Quick Demo:</span>
+                <button type="button" class="btn-chip" onclick="fillRealSample()">Load Real Job</button>
+                <button type="button" class="btn-chip danger" onclick="fillFakeSample()">Load Fake Job</button>
+                <button type="button" class="btn-chip ghost" onclick="clearForm()">Clear</button>
+            </div>
+
+            <form method="POST" action="/" id="jobForm">
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="title">Job Title *</label>
+                        <input type="text" id="title" name="title" placeholder="e.g., Junior Python Developer" required>
+                    </div>
+                    <div class="field">
+                        <label for="benefits">Benefits / Perks</label>
+                        <input type="text" id="benefits" name="benefits" placeholder="e.g., Health insurance, flexible hours">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="company_profile">Company Profile</label>
+                    <textarea id="company_profile" name="company_profile" rows="2" placeholder="Brief overview of the company..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="description">Job Description *</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Paste the full job description..." required></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="requirements">Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="3" placeholder="Skills, education, experience required..."></textarea>
+                </div>
+
+                <div class="flags-row">
+                    <label class="flag-card">
+                        <input type="checkbox" id="telecommuting" name="telecommuting" value="1">
+                        <span>Remote / WFH</span>
+                    </label>
+                    <label class="flag-card">
+                        <input type="checkbox" id="has_company_logo" name="has_company_logo" value="1">
+                        <span>Has Company Logo</span>
+                    </label>
+                    <label class="flag-card">
+                        <input type="checkbox" id="has_questions" name="has_questions" value="1">
+                        <span>Has Screening Questions</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Analyze Job Posting</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        function fillRealSample() {
+            document.getElementById("title").value = "Junior Software Engineer - Backend";
+            document.getElementById("benefits").value = "Health insurance, PF, paid leave, learning budget";
+            document.getElementById("company_profile").value = "Established SaaS product company building cloud analytics tools with 250+ employees across India.";
+            document.getElementById("description").value = "We are looking for a Junior Backend Developer to build and maintain REST APIs using Python and Flask, collaborate with senior engineers on code reviews, and optimize SQL queries.";
+            document.getElementById("requirements").value = "B.Tech in CS/IT, strong fundamentals in Python, SQL, Git, and Data Structures.";
+            document.getElementById("telecommuting").checked = false;
+            document.getElementById("has_company_logo").checked = true;
+            document.getElementById("has_questions").checked = true;
+        }
+
+        function fillFakeSample() {
+            document.getElementById("title").value = "Work From Home Data Entry Clerk - Earn $5000/week";
+            document.getElementById("benefits").value = "Weekly cash bonus, immediate payout, zero stress";
+            document.getElementById("company_profile").value = "";
+            document.getElementById("description").value = "Urgent hiring! No experience or interview needed. Just pay $50 refundable registration fee via wire transfer to start today and earn big money from home.";
+            document.getElementById("requirements").value = "Basic typing skills, smartphone or laptop, internet connection.";
+            document.getElementById("telecommuting").checked = true;
+            document.getElementById("has_company_logo").checked = false;
+            document.getElementById("has_questions").checked = false;
+        }
+
+        function clearForm() {
+            document.getElementById("jobForm").reset();
+        }
+    </script>
+</body>
+</html>
