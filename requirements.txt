@@ -1,5 +1,6 @@
 pandas
 numpy
+scipy
 scikit-learn
 nltk
 xgboost
@@ -7,5 +8,6 @@ catboost
 matplotlib
 seaborn
 flask
+gunicorn
 dill
 ipykernel
